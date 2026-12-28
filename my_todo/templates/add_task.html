@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+
+    <form action="{% url 'my_todo:add-task' %}" method="post"   class="d-flex justify-content-center align-items-center mb-4">
+
+        {% csrf_token %}
+        <div class="flex-fill">
+             {{ form }}
+        </div>
+
+        <button type="submit" class="btn btn-info ms-2">Add</button>
+    </form>
+
+
+{% endblock %}
