@@ -24,17 +24,17 @@
 
 
             </ul>
-            <div class="d-flex">
+            <div class="d-flex pl-2">
 
                 {% if user.is_authenticated %}
                     <p>{{ user.username }}</p>
                     <form action="{% url 'accounts:logout' %}" method="post">
                         {% csrf_token %}
-                        <button type="submit">Logout</button>
+                        <button type="submit" class="btn btn-danger">Logout</button>
                     </form>
                 {% else %}
                     <button>Login</button>
-                    <button>Register</button>
+                    <a href="{% url 'accounts:register' %}" type="button" class="btn btn-primary">Register</a>
                 {% endif %}
 
 
@@ -42,7 +42,11 @@
         </div>
     </div>
 </nav>
-{% block content %}
-{% endblock %}
+
+<div class="container-sm">
+    {% block content %}
+    {% endblock %}
+</div>
+
 </body>
 </html>

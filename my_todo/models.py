@@ -10,6 +10,10 @@ class Todo(models.Model):
     completed = models.BooleanField(default=False)
     owner = models.ForeignKey(User, on_delete=models.CASCADE)
 
+
+    class Meta:
+        ordering = ['completed', '-date_created']
+
     def __str__(self):
         return self.task
 

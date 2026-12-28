@@ -10,6 +10,17 @@
                     <div class="card">
                         <div class="card-body p-5">
 
+                            <form action="{% url 'my_todo:index' %}" method="post"
+                                  class="d-flex justify-content-center align-items-center mb-4">
+
+                                {% csrf_token %}
+                                <div class="flex-fill">
+                                    {{ form }}
+                                </div>
+
+                                <button type="submit" class="btn btn-info ms-2">Add</button>
+                            </form>
+
 
                             <!-- Tabs navs -->
                             <ul class="nav nav-tabs mb-4 pb-2" id="ex1" role="tablist">

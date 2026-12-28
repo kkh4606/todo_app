@@ -4,6 +4,6 @@ from . import views
 app_name = 'my_todo'
 urlpatterns = [
     path('', views.task_list, name='index'),
-    path('add/', views.add_task, name='add-task')
+    path('toggle/<int:pk>', views.toggle_task, name='toggle_task')
 
 ]

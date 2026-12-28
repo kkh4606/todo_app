@@ -134,5 +134,5 @@ MAILERS = {
 }
 
 
-LOGIN_REDIRECT_URL = 'my_todo:todos'
-LOGOUT_REDIRECT_URL = 'my_todo:todos'
+LOGIN_REDIRECT_URL = 'my_todo:index'
+LOGOUT_REDIRECT_URL = 'my_todo:index'

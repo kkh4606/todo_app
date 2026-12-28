@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 
@@ -7,17 +7,9 @@ from .forms import TodoForm
 
 
 # Create your views here.
-
-
 @login_required
 def task_list(request):
-    tasks = Todo.objects.order_by('-date_created')
-    return render(request, 'home.html', {'tasks': tasks})
-
-
-@login_required
-def add_task(request):
-
+    tasks = Todo.objects.filter(owner=request.user)
     form = TodoForm(request.POST or None)
 
     if request.method == 'POST' and form.is_valid():
@@ -29,10 +21,20 @@ def add_task(request):
 
         return redirect('my_todo:index')
 
-    return render(request, 'add_task.html', {'form': form})
+
+    context = {'tasks' : tasks, 'form' : form}
+
+    return render(request, 'home.html', context)
 
 
-def edit_todo(request): ...
+@login_required
+def toggle_task(request, pk):
 
+    task = get_object_or_404(Todo, pk=pk)
+    task.completed = not task.completed
+
+    task.save()
+
+    return redirect('my_todo:index')
 
 def delete_todo(request): ...
