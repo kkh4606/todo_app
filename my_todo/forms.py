@@ -5,11 +5,14 @@ from .models import Todo
 class TodoForm(forms.ModelForm):
     class Meta:
         model = Todo
-        fields = ['todo']
-        labels = {'todo': ''}
+        fields = ['task']
+        labels = {'task': ''}
         widgets = {
-            'todo': forms.TextInput(
-                attrs={'class': 'form-control', 'placeholder': 'Add new todo'},
+            'task': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Add new task',
+                },
 
             ),
 
