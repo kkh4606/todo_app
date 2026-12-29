@@ -21,8 +21,7 @@ def task_list(request):
 
         return redirect('my_todo:index')
 
-
-    context = {'tasks' : tasks, 'form' : form}
+    context = {'tasks': tasks, 'form': form}
 
     return render(request, 'home.html', context)
 
@@ -37,4 +36,12 @@ def toggle_task(request, pk):
 
     return redirect('my_todo:index')
 
-def delete_todo(request): ...
+
+@login_required
+def delete_task(request, task_id):
+
+    task = Todo.objects.get(id=task_id)
+
+    task.delete()
+
+    return redirect('my_todo:index')

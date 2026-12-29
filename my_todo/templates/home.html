@@ -47,11 +47,22 @@
                                     <ul class="list-group mb-0">
 
                                         {% for task in tasks %}
-                                            <li class="list-group-item d-flex align-items-center border-0 mb-0 rounded"
+                                            <li class="list-group-item d-flex justify-content-between align-items-center border-0 mb-0 rounded"
                                                 style="background-color: #f4f6f7;">
-                                                <input class="form-check-input me-2" type="checkbox" value=""
-                                                       aria-label="..."/>
-                                                {{ task }}
+                                                <div>
+                                                    <input class="form-check-input me-2" type="checkbox" value=""
+                                                           aria-label="..."/>
+                                                    {{ task }}
+
+                                                </div>
+
+
+                                                <div class="d-flex">
+                                                    <a type="button" class="btn btn-primary btn-sm ms-1">Edit</a>
+                                                    <a href="{% url 'my_todo:delete_task' task.id %}" type="button" class="btn btn-danger btn-sm ms-1">Delete</a>
+                                                </div>
+
+
                                             </li>
                                         {% endfor %}
 
