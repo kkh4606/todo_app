@@ -26,15 +26,15 @@
 
 
                 </ul>
-                <div class="d-flex align-items-center text-bg-primary">
+                <div class="d-flex ">
 
                     {% if user.is_authenticated %}
-                        <p class="text-bg-info ">{{ user.username }}</p>
+                        <p>{{ user.username }}</p>
 
 
                         <form action="{% url 'accounts:logout' %}" method="post">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-sm btn-danger">Logout</button>
+                            <button type="submit" class="btn btn-sm btn-danger ms-2">Logout</button>
                         </form>
 
 
