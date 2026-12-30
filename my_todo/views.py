@@ -45,3 +45,37 @@ def delete_task(request, task_id):
     task.delete()
 
     return redirect('my_todo:index')
+
+@login_required
+def update_task(request, task_id):
+    task = Todo.objects.get(id=task_id)
+
+
+
+    if request.method != 'POST':
+
+        # form with old data
+        form = TodoForm(instance=task)
+
+    else:
+
+        form = TodoForm(data=request.POST, instance=task)
+
+        if form.is_valid():
+
+            up_task = form.save(commit=False)
+
+            up_task.owner = request.user
+
+            up_task.save()
+
+            return redirect('my_todo:index')
+
+
+    context = {'form' : form, 'task' : task}
+
+    return render(request, 'update_task.html', context)
+
+
+
+

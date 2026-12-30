@@ -58,12 +58,17 @@
 
 
                                                 <div class="d-flex">
-                                                    <a type="button" class="btn btn-primary btn-sm ms-1">Edit</a>
-                                                    <a href="{% url 'my_todo:delete_task' task.id %}" type="button" class="btn btn-danger btn-sm ms-1">Delete</a>
+                                                    <a href="{% url 'my_todo:update_task' task.id %}" type="button"
+                                                       class="btn btn-primary btn-sm ms-1">Edit</a>
+                                                    <a href="{% url 'my_todo:delete_task' task.id %}" type="button"
+                                                       class="btn btn-danger btn-sm ms-1">Delete</a>
                                                 </div>
 
 
                                             </li>
+
+                                        {% empty %}
+                                            <h3 class="flex-fill text-center">No Task.</h3>
                                         {% endfor %}
 
 

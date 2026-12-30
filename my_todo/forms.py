@@ -12,6 +12,7 @@ class TodoForm(forms.ModelForm):
                 attrs={
                     'class': 'form-control',
                     'placeholder': 'Add new task',
+                    'value' : ''
                 },
 
             ),
