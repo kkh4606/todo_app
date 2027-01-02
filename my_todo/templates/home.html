@@ -50,9 +50,15 @@
                                             <li class="list-group-item d-flex justify-content-between align-items-center border-0 mb-0 rounded"
                                                 style="background-color: #f4f6f7;">
                                                 <div>
-                                                    <input class="form-check-input me-2" type="checkbox" value=""
-                                                           aria-label="..."/>
-                                                    {{ task }}
+
+                                                    <form action="{% url 'my_todo:toggle_task' task.id %}"
+                                                          method="post">
+                                                        {% csrf_token %}
+                                                        <button class="btn btn-link text-decoration-none p-0 {% if task.completed %} text-muted text-decoration-line-through{% else %} text-dardk{% endif %}">
+                                                            {% if task.completed %}☑{% else %}☐{% endif %}
+                                                            {{ task }}
+                                                        </button>
+                                                    </form>
 
                                                 </div>
 
